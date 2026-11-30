@@ -14,6 +14,7 @@ import {
   QrCode,
   Video,
   PenTool,
+  Workflow,
   CalendarDays,
   Menu,
   X
@@ -139,6 +140,7 @@ function App() {
                   <ExternalNavLink href="/tools/qr-generator.html" icon={<QrCode size={20} />} label="QR Generator" />
                   <ExternalNavLink href="/tools/video-to-gif.html" icon={<Video size={20} />} label="Video to GIF" />
                   <ExternalNavLink href="/whiteboard/index.html" icon={<PenTool size={20} />} label="Online Whiteboard" newTab />
+                  <ExternalNavLink href="/tools/diagram-studio/" icon={<Workflow size={20} />} label="Diagram Studio" />
                   <ExternalNavLink href="/calendar/index.html" icon={<CalendarDays size={20} />} label="Crash Courses Calendar" />
                 </div>
               </div>

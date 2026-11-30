@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diagram Studio - San3a Toolkit</title>
+  <meta name="description" content="Free San3a Academy tool: pick a diagram template, turn your text into a diagram with any AI chat, edit it and export it with San3a branding.">
+  <link rel="icon" type="image/png" href="/brand/favicon.png">
+  <link rel="stylesheet" href="studio.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.1/mermaid.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" title="Back to the San3a Toolkit">
+      <img src="san3a-logo.png" alt="San3a Academy" class="brand-logo">
+    </a>
+    <div class="brand-name">Diagram Studio</div>
+    <nav class="topnav">
+      <a href="#" id="navLibrary">Library</a>
+      <a href="/">Toolkit</a>
+    </nav>
+  </header>
+
+  <!-- LIBRARY VIEW -->
+  <main id="libraryView" class="view">
+    <section class="lib-head">
+      <div class="lib-intro">
+        <h1>Pick a diagram, let AI fill it, export it branded</h1>
+        <p>Choose a template, copy its prompt into ChatGPT, Claude or Gemini with your messy notes, then paste the code back here to edit and export.</p>
+      </div>
+      <div class="lib-actions">
+        <input id="search" type="search" placeholder="Search diagrams" aria-label="Search diagrams">
+        <label class="btn btn-ghost file-btn">Open saved code
+          <input id="openFileLib" type="file" accept=".txt,.mmd,.md,text/plain" hidden>
+        </label>
+      </div>
+    </section>
+    <div class="chips" id="chips" role="tablist" aria-label="Categories"></div>
+    <section id="grid" class="grid" aria-live="polite"></section>
+    <ol class="how">
+      <li><b>Pick</b> a template that fits your idea.</li>
+      <li><b>Copy prompt</b> and paste it into any AI chat with your text.</li>
+      <li><b>Paste the code back</b>, edit blocks or code, then export.</li>
+    </ol>
+  </main>
+
+  <!-- EDITOR VIEW -->
+  <main id="editorView" class="view" hidden>
+    <div class="ed-bar">
+      <button class="btn btn-ghost" id="backBtn" type="button">&larr; Library</button>
+      <div class="ed-title">
+        <h1 id="edName">Diagram</h1>
+        <p id="edUse"></p>
+      </div>
+      <div class="ed-actions">
+        <button class="btn btn-primary" id="copyPromptBtn" type="button">Copy prompt</button>
+        <button class="btn" id="pasteBtn" type="button">Paste AI result</button>
+        <button class="btn btn-ghost" id="saveCodeBtn" type="button">Save code (.txt)</button>
+        <label class="btn btn-ghost file-btn">Open code
+          <input id="openFileEd" type="file" accept=".txt,.mmd,.md,text/plain" hidden>
+        </label>
+        <button class="btn btn-ghost" id="resetBtn" type="button">Reset</button>
+      </div>
+    </div>
+
+    <div class="ed-grid">
+      <section class="panel edit-panel">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="blocks" role="tab" type="button">Blocks</button>
+          <button class="tab" data-tab="code" role="tab" type="button">Mermaid code</button>
+        </div>
+        <div id="blocksPane" class="pane">
+          <div class="quick" id="quickAdd"></div>
+          <div id="blocks" class="blocks"></div>
+          <p class="hint">Tip: click any text in the diagram to jump to it here.</p>
+        </div>
+        <div id="codePane" class="pane" hidden>
+          <div class="code-wrap">
+            <pre class="gutter" id="gutter" aria-hidden="true">1</pre>
+            <textarea id="code" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Mermaid code"></textarea>
+          </div>
+        </div>
+        <div id="error" class="error" hidden></div>
+      </section>
+
+      <section class="panel preview-panel">
+        <div class="preview-head">
+          <span>Preview of the exported image</span>
+          <span class="zoom">
+            <button type="button" class="icon-btn" data-zoom="-1" aria-label="Zoom out">&minus;</button>
+            <button type="button" class="icon-btn" data-zoom="0" aria-label="Fit">Fit</button>
+            <button type="button" class="icon-btn" data-zoom="1" aria-label="Zoom in">+</button>
+          </span>
+        </div>
+        <div id="preview" class="preview"></div>
+      </section>
+
+      <section class="panel style-panel">
+        <h2>Colours</h2>
+        <div class="swatches" id="swatches"></div>
+        <div class="row2">
+          <label>Accent <input type="color" id="accent" value="#CF2027"></label>
+          <label>Background <input type="color" id="bg" value="#FFFFFF"></label>
+        </div>
+        <label class="check"><input type="checkbox" id="transparent"> Transparent background (PNG, WebP, SVG)</label>
+
+        <h2>Image</h2>
+        <label class="field">Title on the image (optional)
+          <input type="text" id="imgTitle" dir="auto" placeholder="e.g. How our robot finds the line">
+        </label>
+        <label class="field">Padding <span id="padVal">40px</span>
+          <input type="range" id="padding" min="16" max="120" step="4" value="40">
+        </label>
+        <label class="check"><input type="checkbox" id="credit" checked> San3a Academy credit in the footer</label>
+        <div class="row2">
+          <label>Format
+            <select id="format">
+              <option value="png">PNG</option>
+              <option value="jpg">JPG</option>
+              <option value="webp">WebP</option>
+              <option value="svg">SVG</option>
+            </select>
+          </label>
+          <label>Size
+            <select id="scale">
+              <option value="1">1x</option>
+              <option value="2" selected>2x</option>
+              <option value="3">3x</option>
+              <option value="4">4x</option>
+            </select>
+          </label>
+        </div>
+        <button class="btn btn-primary wide" id="downloadBtn" type="button">Download image</button>
+        <p class="meta" id="sizeMeta"></p>
+      </section>
+    </div>
+  </main>
+
+  <!-- PASTE DIALOG -->
+  <dialog id="pasteDlg" class="dlg">
+    <form method="dialog" id="pasteForm">
+      <h2>Paste the AI answer</h2>
+      <p>Paste the whole reply. The tool keeps only the Mermaid code inside it.</p>
+      <textarea id="pasteArea" rows="12" spellcheck="false" placeholder="```mermaid&#10;flowchart LR&#10;  ...&#10;```"></textarea>
+      <div class="dlg-actions">
+        <button class="btn btn-ghost" value="cancel" type="submit">Cancel</button>
+        <button class="btn btn-primary" id="pasteUse" value="use" type="submit">Use this code</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- PROMPT DIALOG (fallback when the clipboard is blocked, and for reviewing the prompt) -->
+  <dialog id="promptDlg" class="dlg">
+    <form method="dialog">
+      <h2>Your prompt</h2>
+      <p>Paste this into any AI chat and replace <b>[PASTE YOUR TEXT HERE]</b> with your notes.</p>
+      <textarea id="promptArea" rows="14" readonly></textarea>
+      <div class="dlg-actions">
+        <button class="btn btn-ghost" value="close" type="submit">Close</button>
+        <button class="btn btn-primary" id="promptCopy" type="button">Copy</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="templates.js"></script>
+  <script src="blocks.js"></script>
+  <script src="studio.js"></script>
+</body>
+</html>

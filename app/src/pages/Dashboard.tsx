@@ -3,6 +3,7 @@ import {
   QrCode,
   Video,
   PenTool,
+  Workflow,
   CalendarDays,
   BookOpen,
   Bug,
@@ -53,6 +54,13 @@ const generalTools = [
     href: '/whiteboard/index.html',
     external: true,
     newTab: true
+  },
+  {
+    name: 'Diagram Studio',
+    description: 'Pick a diagram template, fill it with AI from your notes, edit it and export it with San3a branding.',
+    icon: Workflow,
+    href: '/tools/diagram-studio/',
+    external: true
   },
   {
     name: 'Crash Courses Calendar',
