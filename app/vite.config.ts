@@ -17,7 +17,7 @@ export default defineConfig({
         // static HTML and must be loaded from the network.
         navigateFallbackAllowlist: [/^\/$/, /^\/courses(\/|$)/],
         // The PCB kit is a separate app; don't precache it for every visitor.
-        globIgnores: ['**/node_modules/**', 'employability/pcb-design-and-manufacturing/**']
+        globIgnores: ['**/node_modules/**', 'employability/pcb-design-and-manufacturing/**', 'tools/diagram-studio/vendor/**']
       },
       includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'mask-icon.svg'],
       manifest: {

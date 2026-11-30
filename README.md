@@ -27,7 +27,7 @@ The whole site is one **Cloudflare Worker** with static assets. There is no sepa
 - **Crash Courses Calendar**: `/calendar/`. Live schedule from Google Sheets with vacation/clash shifting. Password protected.
 - **Retired, unlisted**: Team & Individual WIGs (`/tools/team-wigs.html`, `/tools/individual-wigs.html`). The pages are kept and still password protected, but removed from all navigation.
 - **QR Generator** and **Video to GIF**: `/tools/qr-generator.html`, `/tools/video-to-gif.html`. Run in the browser.
-- **Diagram Studio**: `/tools/diagram-studio/`. Public. A library of 26 Mermaid diagram templates. Users copy a ready prompt into any AI chat with their notes, paste the code back, edit it as blocks or code, and export a PNG, JPG, WebP or SVG with San3a branding and a footer credit. Code can be saved and reopened as `.txt`. Runs fully in the browser (Mermaid 11.4.1 from cdnjs). To add a template, append an object to `app/public/tools/diagram-studio/templates.js`.
+- **Diagram Studio**: `/tools/diagram-studio/`. Public. A library of 26 Mermaid diagram templates. Users copy a ready prompt into any AI chat with their notes, paste the code back, edit it as blocks or code, and export a PNG, JPG, WebP or SVG with San3a branding and a footer credit. Code can be saved and reopened as `.txt`. Runs fully in the browser (Mermaid 11.4.1, bundled in `vendor/`). To add a template, append an object to `app/public/tools/diagram-studio/templates.js`.
 
 ---
 
