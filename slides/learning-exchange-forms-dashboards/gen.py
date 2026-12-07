@@ -345,7 +345,7 @@ els += [T("dm-what", 96, 330, 620, 260, "Splits students by group and lists ever
         T("dm-linkh", 784, 360, 380, 30, "OPEN THE DEMO", fs=16, color=LINKL, fw=800, ff=DISP, ls=2, fx=up(5)),
         T("dm-link", 784, 400, 380, 100, "san3atech-tool-kit.yahya-khalaf54<br>.workers.dev/code-create/<br>student-projects-portfolio.html", fs=17, color=ML, ff=MONO, lh=1.4, fx=up(5)),
         T("dm-src", 96, 610, 1088, 30, "Built on route 1 (published CSV through the toolkit’s proxy). Today we rebuild the idea on route 3.", fs=18, color=ML, fx=up(6))]
-add("demo", LIGHT, els, "Here is the demo I built: the Student Projects Portfolio. It groups students, lists each student's projects, and lets you filter by group, student and activity type, search, and open photos. Click the card to open it live. It reads the published CSV through our toolkit's proxy. Today we rebuild the same idea with Apps Script so the sheet stays private.")
+add("demo", LIGHT, els, "Here is the demo I built: the Student Projects Portfolio. It groups students, lists each student's projects, and lets you filter by group, student and activity type, search, and open photos. Open it live at https://san3atech-tool-kit.yahya-khalaf54.workers.dev/code-create/student-projects-portfolio.html It reads the published CSV through our toolkit's proxy. Today we rebuild the same idea with Apps Script so the sheet stays private.")
 
 # ---------------- PART 5 BUILD ----------------
 divider("d5", "05", "BUILD IT WITH AI", "ChatGPT writes the first version. We guide, test and deploy.",
