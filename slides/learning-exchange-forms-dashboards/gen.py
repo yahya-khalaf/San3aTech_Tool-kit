@@ -38,6 +38,13 @@ def CODE(id, x, y, w, h, content, lang="js", fs=15, fx=None):
     if fx: e["fx"] = fx
     return e
 
+def MT(id, x, y, w, h, content, fs=15, color="#F1E6EA", fx=None):
+    lines=[]
+    for ln in content.split("\n"):
+        ind=len(ln)-len(ln.lstrip(" "))
+        lines.append("&nbsp;"*ind + H.escape(ln.lstrip(" "), quote=False))
+    return T(id, x, y, w, h, "<br>".join(lines), fs=fs, color=color, ff=MONO, lh=1.5, fx=fx)
+
 def TABLE(id, x, y, w, h, rows, cols, fs=17, dark=False, fx=None):
     e = dict(id=id, type="table", x=x, y=y, w=w, h=h, rotation=0, opacity=1, header=True,
              columns=[{"w": c} for c in cols],
@@ -152,7 +159,7 @@ els += [T("ev-num", 96, 210, 420, 190, "44", fs=180, color=RED, fw=800, ff=DISP,
         R("ev-card", 600, 200, 584, 420, WHITE, stroke=BORDL, sw=1, fx=up(1)),
         T("ev-h", 628, 222, 520, 26, "SAME ACTIVITY, MANY NAMES", fs=14, color=LINKL, fw=800, ff=DISP, ls=2, fx=up(1)),
         T("ev-list", 628, 262, 530, 340,
-          "S1 Name Badge <span style=\"color:#6B5A60\">(32 times)</span><br>“S1 Name Badge”<br>Name Badge<br>S1 home challenge<br>شاره الاسم S1<br>التحديات المنزلية: \"شارة اسم S1\"<br>S1 Project - Home challenge<br>s2 · s3 · School · Home challenges",
+          "S1 Name Badge <span style=\"color:#6B5A60\">(32 times)</span><br>“S1 Name Badge”<br>Name Badge<br>S1 home challenge<br>S1 Project - Home challenge<br>s2 · s3 · School · Home challenges<br><span style=\"color:#6B5A60\">+ Arabic spellings of “Name badge”</span>",
           fs=21, color=TL, ff=MONO, lh=1.55, fx=up(2))]
 add("evidence", LIGHT, els, "Real numbers from the SPRIX student submissions form. The Activity name question was a free-text box, so the same activity arrives in many forms: with quotes, without the session number, in Arabic, or just 's2'. We counted 44 distinct values for roughly ten real activities. A dashboard filter on that column is useless until someone cleans it. A dropdown with the session list would have prevented all of it.")
 
@@ -226,7 +233,7 @@ els = chrome(True, "Route 2 · APIs", "Private and powerful, but it is software 
 flow = [("Browser", "your dashboard"), ("Your server", "holds the secret key"), ("Sheets API", "Google Cloud project"), ("The sheet", "stays private")]
 for i, (t, s) in enumerate(flow):
     x = 96 + i * 276
-    els += [R(f"w2-box{i}", x, 240, 236, 150, WINE if i != 1 else MAROON, fx=up(i)),
+    els += [R(f"w2-box{i}", x, 240, 236, 124, WINE if i != 1 else MAROON, fx=up(i)),
             T(f"w2-t{i}", x + 20, 266, 200, 40, t, fs=26, color=TD, fw=700, fx=up(i)),
             T(f"w2-s{i}", x + 20, 312, 200, 60, s, fs=19, color=MD, lh=1.3, fx=up(i))]
     if i < 3:
@@ -260,7 +267,7 @@ add("letsgo", RED, els, "Enough theory. Let's open a real San3a dataset and buil
 divider("d4", "04", "CASE STUDY: SPRIX DATA", "Student project submissions from a Google Form.",
         "Part four, the case study. This is a real Google Form used in the SPRIX project, where students submitted their micro:bit home challenges and class projects.")
 
-els = chrome(False, "Hands-on · 3 minutes", "Make your own copy")
+els = chrome(False, "Hands-on", "Make your own copy")
 steps = [("Open the sheet", "Use the link shared in the chat."),
          ("File → Make a copy", "Save it to your personal My Drive."),
          ("Rename it", "“SPRIX dashboard – your name”."),
@@ -372,7 +379,7 @@ prompt = ("I have a Google Sheet of Google Form responses.\n"
           "- Explain how to deploy it as a web app.")
 els = chrome(True, "Step 2–3 · The prompt", "Describe the data, then ask for two files")
 els += [R("pm-bg", 96, 196, 720, 440, DEEP, fx=up(0)),
-        CODE("pm-code", 120, 214, 680, 410, prompt, lang="text", fs=16, fx=up(0)),
+        MT("pm-code", 120, 214, 680, 410, prompt, fs=16, fx=up(0)),
         T("pm-h", 856, 206, 328, 30, "WHAT MAKES IT WORK", fs=14, color=LINKD, fw=800, ff=DISP, ls=2, fx=up(1)),
         T("pm-tips", 856, 244, 328, 380, "Exact tab and column names<br><br>Real-looking sample rows, without real names<br><br>Name the files and functions you want<br><br>Ask it to explain the deploy settings", fs=21, color=MD, lh=1.35, fx=up(2))]
 add("prompt", NIGHT, els, "This is a prompt template you can copy. The more precise the data description, the better the code: exact tab and column names, a few sample rows, and the file and function names you expect. Asking for deploy instructions too gets you a checklist for the next step.")
@@ -409,7 +416,7 @@ els += [T("cg-h", 96, 192, 528, 26, "CODE.GS · RUNS ON GOOGLE’S SERVER", fs=1
         T("ih-h", 656, 192, 528, 26, "INDEX.HTML · RUNS IN THE BROWSER", fs=13, color=LINKL, fw=800, ff=DISP, ls=1.5, fx=up(1)),
         R("ih-bg", 656, 224, 528, 360, DEEP, fx=up(1)),
         CODE("ih-code", 672, 238, 500, 336, indexh, lang="html", fs=14, fx=up(1)),
-        T("cg-note", 96, 600, 1088, 50, "<b>google.script.run</b> is the bridge: the page calls a server function and gets its return value. Use getDisplayValues() so dates arrive as text.", fs=19, color=TL, lh=1.35, fx=up(2))]
+        T("cg-note", 96, 600, 1088, 62, "<b>google.script.run</b> is the bridge: the page calls a server function and gets its return value. Use getDisplayValues() so dates arrive as text.", fs=19, color=TL, lh=1.35, fx=up(2))]
 add("code", LIGHT, els, "This is the skeleton the AI should produce. Code.gs runs on Google's servers: doGet serves the page, getData reads the sheet and turns each row into an object keyed by the trimmed header. Index.html runs in the browser and calls getData through google.script.run, then renders cards. Using getDisplayValues keeps everything as text, because google.script.run cannot return Date objects. In the editor: Extensions, Apps Script; paste Code.gs; add an HTML file named Index.")
 
 rows = [["Setting", "Options", "What it means"],
@@ -452,9 +459,9 @@ els += [T("bk-fh", 96, 360, 516, 26, "FONTS (WEB FALLBACKS)", fs=14, color=LINKL
         T("bk-r", 96, 560, 516, 80, "Logo in red only, on white or night. Square corners. Flat colour bands.", fs=19, color=ML, lh=1.35, fx=up(5)),
         T("bk-ph", 656, 200, 528, 26, "ADD TO THE PROMPT", fs=14, color=LINKL, fw=800, ff=DISP, ls=2, fx=up(5)),
         R("bk-bg", 656, 232, 528, 400, DEEP, fx=up(5)),
-        CODE("bk-code", 676, 250, 492, 370,
+        MT("bk-code", 676, 250, 492, 370,
              "Attached: San3a branding kit.zip\n\nRestyle Index.html with this kit:\n- use the CSS variables in\n  san3a-tokens.css\n- red logo on a white or night header\n- Montserrat headings, Source Sans 3\n  body, square corners\n- dir=\"auto\" on names (Arabic + English)\n\nApps Script can't read the zip:\nput the CSS in Styles.html and\ninclude it; load the logo from a URL.",
-             lang="text", fs=15, fx=up(6))]
+             fs=15, fx=up(6))]
 add("brandkit", LIGHT, els, "For the second iteration, attach the San3a branding kit zip to the conversation and ask the AI to restyle. The kit has the four brand colours, the font stack with web fallbacks, the logos and a tokens CSS file. One practical catch: Apps Script cannot unzip or serve files from the zip, so ask the AI to put the CSS into a Styles.html file included in Index.html, and to load the logo from a public URL, such as the copy on our toolkit site.")
 
 loop = [("Prompt", "One change at a time"), ("Paste", "Replace the files"), ("Test on /dev", "Try every filter"), ("Ship", "New version on /exec")]
@@ -470,7 +477,7 @@ els.append(T("lp-tips", 96, 440, 1088, 190, "When something breaks, copy the err
 add("loop", NIGHT, els, "Iterate in small loops: one change per prompt, paste, test on the /dev URL, then ship a new version. When there is an error, the Executions page in the Apps Script editor shows it; paste that back to the AI. And save the last working version before big changes.")
 
 els = chrome(False, "Your turn", "Challenge: who is missing which session?")
-els += [T("ch-t", 96, 210, 640, 300, "Build a dashboard on your copy that shows:<br><br>1  A grid of students × sessions (S1–S4)<br>2  Empty cells where work is missing<br>3  A group filter<br>4  San3a colours and logo", fs=26, color=TL, lh=1.45, fx=up(0)),
+els += [T("ch-t", 96, 210, 640, 300, "Build a dashboard on your copy that shows:<br><br><b>1.</b>&nbsp; A grid of students × sessions (S1–S4)<br><b>2.</b>&nbsp; Empty cells where work is missing<br><b>3.</b>&nbsp; A group filter<br><b>4.</b>&nbsp; San3a colours and logo", fs=26, color=TL, lh=1.45, fx=up(0)),
         R("ch-card", 800, 210, 384, 300, NIGHT, fx=up(1)),
         T("ch-ch", 828, 236, 330, 30, "THE CATCH", fs=14, color=LINKD, fw=800, ff=DISP, ls=2, fx=up(1)),
         T("ch-cb", 828, 274, 330, 220, "Activity name is messy. Ask the AI to map each spelling to S1–S4 first, by the number in the text.", fs=22, color=TD, lh=1.4, fx=up(2)),
