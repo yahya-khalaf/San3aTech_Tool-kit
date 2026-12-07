@@ -30,28 +30,8 @@ interface Env extends CsvEnv {
   CAD_BEGINNERS_SURVEY_URL?: string;
 }
 
-// Canonical (extensionless) protected paths. The assets binding serves the
-// same file at both "/tools/team-wigs.html" and its clean-URL form
-// "/tools/team-wigs", so requests are normalized before matching.
-const PROTECTED_PATHS = ['/calendar', '/tools/team-wigs', '/tools/individual-wigs', '/api'];
-
-const PUBLIC_PATHS = [
-  '/login',
-  '/api/login',
-  '/api/logout',
-  '/api/session',
-  '/api/csv/portfolio',
-  '/api/whiteboard',
-  '/whiteboard',
-  '/onboarding',
-  '/employability',
-  '/tools/employability-onboarding',
-  '/images',
-  '/assets',
-  '/styles',
-  '/scripts'
-];
-
+// The assets binding serves the same file at both "/x.html" and "/x", so
+// request paths are normalized before routing.
 function normalizePath(pathname: string): string {
   let p = pathname;
   if (p.endsWith('/index.html')) {
@@ -63,10 +43,6 @@ function normalizePath(pathname: string): string {
     p = p.slice(0, -1);
   }
   return p;
-}
-
-function matchesAny(pathname: string, list: string[]): boolean {
-  return list.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 }
 
 function json(data: unknown, status: number, extraHeaders: Record<string, string> = {}): Response {
@@ -215,19 +191,8 @@ export default {
       return serveAsset(new Request(assetUrl.toString(), request), env);
     }
 
-    // The dashboard entry ("/") is public; only the paths in PROTECTED_PATHS need the password.
-    const isProtected = matchesAny(pathname, PROTECTED_PATHS);
-    const isPublic = matchesAny(pathname, PUBLIC_PATHS);
-
-    if (isProtected && !isPublic) {
-      if (env.ACCESS_PASSWORD) {
-        const authenticated = await verifySessionCookie(request.headers.get('Cookie'), env.ACCESS_PASSWORD);
-        if (!authenticated) {
-          const next = encodeURIComponent(url.pathname + url.search);
-          return Response.redirect(`${url.origin}/login?next=${next}`, 302);
-        }
-      }
-    }
+    // Every page is public (2026-12-07): no password gate. /login and /api/login stay
+    // only so old links and bookmarks don't break.
 
     if (pathname.startsWith('/api/csv/')) {
       const name = pathname.slice('/api/csv/'.length);

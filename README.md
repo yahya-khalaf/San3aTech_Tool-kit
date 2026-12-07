@@ -14,7 +14,7 @@ The whole site is one **Cloudflare Worker** with static assets. There is no sepa
 | Dashboard | `/` | Public |
 | Course library | `/courses` | |
 | Code & Create | `/courses/code-create` | Project journal, challenge wall, student portfolio |
-| Debugging Fundamentals | `/courses/debugging` | Wizard, flowchart, system map, developer editor. Password protected (same password) |
+| Debugging Fundamentals | `/courses/debugging` | Wizard, flowchart, system map, developer editor. Public |
 | Employability | `/courses/employability` | Pre-course onboarding, PCB Design and Manufacturing |
 
 ### Course tools
@@ -24,8 +24,8 @@ The whole site is one **Cloudflare Worker** with static assets. There is no sepa
 
 ### General tools
 - **Online Whiteboard**: `/whiteboard/`. Shared live board for online sessions. See [Whiteboard](#whiteboard).
-- **Crash Courses Calendar**: `/calendar/`. Live schedule from Google Sheets with vacation/clash shifting. Password protected.
-- **Retired, unlisted**: Team & Individual WIGs (`/tools/team-wigs.html`, `/tools/individual-wigs.html`). The pages are kept and still password protected, but removed from all navigation.
+- **Crash Courses Calendar**: `/calendar/`. Live schedule from Google Sheets with vacation/clash shifting.
+- **Retired, unlisted**: Team & Individual WIGs (`/tools/team-wigs.html`, `/tools/individual-wigs.html`). The pages are kept but removed from all navigation.
 - **QR Generator** and **Video to GIF**: `/tools/qr-generator.html`, `/tools/video-to-gif.html`. Run in the browser.
 - **Diagram Studio**: `/tools/diagram-studio/`. Public. A library of 26 Mermaid diagram templates. Users copy a ready prompt into any AI chat with their notes, paste the code back, edit it as blocks or code, and export a PNG, JPG, WebP or SVG with San3a branding and a footer credit. Code can be saved and reopened as `.txt`. Runs fully in the browser (Mermaid 11.4.1, bundled in `vendor/`). To add a template, append an object to `app/public/tools/diagram-studio/templates.js`.
 
@@ -98,7 +98,7 @@ Set these in the Cloudflare dashboard under the Worker's **Settings → Variable
 
 | Variable | Purpose |
 | :--- | :--- |
-| `ACCESS_PASSWORD` (secret) | Shared password for the protected pages. Changing it signs everyone out. |
+| `ACCESS_PASSWORD` (secret) | No longer used for access (all pages are public). Only the leftover `/login` page reads it. |
 | `TEAM_WIGS_CSV_URL`, `INDIVIDUAL_WIGS_CSV_URL` | Sheets for the retired WIGs dashboards (optional) |
 | `PORTFOLIO_CSV_URL` | Student projects portfolio sheet |
 | `VACATIONS_CSV_URL`, `SCHEDULER_CSV_URL`, `AVAILABILITY_CSV_URL` | Calendar sheets |
@@ -106,11 +106,9 @@ Set these in the Cloudflare dashboard under the Worker's **Settings → Variable
 Public onboarding links (Discord invite, survey forms, etc.) are plain `vars` in `wrangler.jsonc`.
 
 ### Access control
-- `app/worker/index.ts` checks a signed session cookie before serving `/calendar`, the WIGs pages and `/api/*`. Without it, visitors are sent to `/login`.
-- **There is no password in the code.** Every password check, including the Debugging Fundamentals gate, compares against the `ACCESS_PASSWORD` secret on the Worker. Logging in once (7-day cookie) unlocks everything. Debugging is a client-side React route, so its gate asks the Worker `GET /api/session` and signs in through `POST /api/login`.
-- If `ACCESS_PASSWORD` is not set, nothing is protected.
-- Public paths (no password): `/` (dashboard), `/courses`, `/login`, `/api/session`, `/onboarding`, `/employability/*` (including the PCB kit), `/whiteboard`, `/api/whiteboard`, `/api/csv/portfolio`, static assets.
-- The sheet URLs never reach the browser: pages fetch `/api/csv/<name>` and the Worker fetches the sheet.
+- Every page and API route is public. The password gate was removed on 2026-12-07.
+- `/login`, `/api/login` and `/api/session` still exist so old links don't break, but nothing requires them. `ACCESS_PASSWORD` is no longer needed.
+- The sheet URLs never reach the browser: pages fetch `/api/csv/<name>` and the Worker fetches the sheet. Anyone can now read that sheet data through those routes.
 
 ### Service worker (PWA)
 The React app is installable and cached offline. Only React routes (`/` and `/courses/*`) fall back to the cached app shell. Every other page loads from the network. The PCB kit is not precached. If you add a new React route outside `/courses`, add it to `navigateFallbackAllowlist` in `app/vite.config.ts`.

@@ -7,7 +7,6 @@ import DebuggerWizard from './pages/DebuggerWizard.tsx';
 import DebuggerFlowchart from './pages/DebuggerFlowchart.tsx';
 import DeveloperEditor from './pages/DeveloperEditor.tsx';
 import CoursesHub from './pages/CoursesHub.tsx';
-import PasswordGate from './components/PasswordGate.tsx';
 import {
   LayoutDashboard,
   GraduationCap,
@@ -23,15 +22,9 @@ import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import { ErrorBoundary } from './components/ErrorBoundary.tsx';
 
+// Debugging Fundamentals used to sit behind a password; the whole site is public now.
 function DebuggingGate({ children }: { children: React.ReactNode }) {
-  return (
-    <PasswordGate
-      title="Debugging Fundamentals"
-      description="Enter the protected password to access Debugging Fundamentals."
-    >
-      {children}
-    </PasswordGate>
-  );
+  return <>{children}</>;
 }
 
 declare global {
