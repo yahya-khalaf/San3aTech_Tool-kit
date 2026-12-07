@@ -57,7 +57,7 @@ def TABLE(id, x, y, w, h, rows, cols, fs=17, dark=False, fx=None):
     return e
 
 def IMG(id, x, y, w, h, key, fit="contain", alt=""):
-    return dict(id=id, type="image", x=x, y=y, w=w, h=h, rotation=0, opacity=1, src="asset:" + key, fit=fit, radius=0, alt=alt)
+    return dict(id=id, type="image", x=x, y=y, w=w, h=h, rotation=0, opacity=1, src="asset:" + key, fit=fit, radius=0)
 
 def up(order=0):
     return {"enter": "fade-up", "order": order}
@@ -341,8 +341,8 @@ for i, (t, x) in enumerate(tree):
     if i < 3:
         els.append(LINE(f"dm-ln{i}", x + 180, 246, 120, ML, sw=2, dashed=True))
 els += [T("dm-what", 96, 330, 620, 260, "Splits students by group and lists every project, so you can follow each student’s progress.<br><br>Filters for group, student and activity type, plus search, photo lightbox and a refresh button.", fs=23, color=TL, lh=1.4, fx=up(4)),
-        R("dm-linkbg", 760, 340, 424, 170, WHITE, stroke=BORDL, sw=1, link="https://san3atech-tool-kit.yahya-khalaf54.workers.dev/code-create/student-projects-portfolio.html", fx=up(5)),
-        T("dm-linkh", 784, 360, 380, 30, "OPEN THE DEMO →", fs=16, color=LINKL, fw=800, ff=DISP, ls=2, fx=up(5)),
+        R("dm-linkbg", 760, 340, 424, 170, WHITE, stroke=BORDL, sw=1, fx=up(5)),
+        T("dm-linkh", 784, 360, 380, 30, "OPEN THE DEMO", fs=16, color=LINKL, fw=800, ff=DISP, ls=2, fx=up(5)),
         T("dm-link", 784, 400, 380, 100, "san3atech-tool-kit.yahya-khalaf54<br>.workers.dev/code-create/<br>student-projects-portfolio.html", fs=17, color=ML, ff=MONO, lh=1.4, fx=up(5)),
         T("dm-src", 96, 610, 1088, 30, "Built on route 1 (published CSV through the toolkit’s proxy). Today we rebuild the idea on route 3.", fs=18, color=ML, fx=up(6))]
 add("demo", LIGHT, els, "Here is the demo I built: the Student Projects Portfolio. It groups students, lists each student's projects, and lets you filter by group, student and activity type, search, and open photos. Click the card to open it live. It reads the published CSV through our toolkit's proxy. Today we rebuild the same idea with Apps Script so the sheet stays private.")
