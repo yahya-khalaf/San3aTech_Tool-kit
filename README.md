@@ -1,5 +1,7 @@
 # San3a Academy Toolkit
 
+> Built by and for **San3a Academy** (San3a Tech), Cairo.
+
 Internal tools dashboard and course tools for the San3a Academy team: live course scheduling, performance dashboards, a shared whiteboard for online sessions, course-specific tools, and small utilities.
 
 The whole site is one **Cloudflare Worker** with static assets. There is no separate server to run: the Worker serves the pages, handles login, proxies Google Sheets data and hosts the whiteboard's realtime sync.
@@ -161,4 +163,11 @@ Notes:
 - **Data**: Google Sheets published CSV, proxied by the Worker
 - **PCB kit**: React 18, Vite, Tailwind, pcb-stackup, Mods (MIT CBA / mods CE)
 
-**Maintainer**: San3a Academy Engineering Team
+---
+
+## Developer
+
+- **Developer**: Yahya Alariny, San3a Academy: [yahya@san3atech.com](mailto:yahya@san3atech.com)
+- **Maintainer**: San3a Academy Engineering Team
+
+For bugs, ideas or access requests, email the developer or open an issue in this repository.
