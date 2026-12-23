@@ -7,7 +7,7 @@ The whole site is one **Cloudflare Worker** with static assets. There is no sepa
 ---
 
 ## What's in it
-
+ 
 ### Dashboard and courses (React app)
 | Page | URL | Notes |
 | :--- | :--- | :--- |
